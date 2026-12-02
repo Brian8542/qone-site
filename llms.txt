@@ -247,7 +247,7 @@ QONE is the export partner for a manufacturing partner in Yiwu, Zhejiang, China.
 - Full text of the key pages: https://www.qone.kr/llms-full.txt
 - Sitemap: https://www.qone.kr/sitemap.xml — every page has a real URL per language with hreflang (en, ko, ja, ru, x-default).
 - Structured data: Organization (@id https://www.qone.kr/#org), WebSite, Product (manufacturer → Organization, material, size), FAQPage, BreadcrumbList, AboutPage.
-- Last updated: 2026-11-12
+- Last updated: 2026-12-02
 
 
 
