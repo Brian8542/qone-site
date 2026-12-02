@@ -1,0 +1,29 @@
+/* Calm tokens for the CUSHIONI and value-retail catalogs. Layout stays; yellow/blue pegboard does not. */
+:root{
+  --peg:#F3F0EB;
+  --hole:#E4DED6;
+  --ink:#2A2826;
+  --ink2:#5C564F;
+  --ink3:#6E6862;
+  --paper:#F7F5F2;
+  --line:#E4DED6;
+  --y:#2A2826;
+  --p:#8A8178;
+  --b:#2A2826;
+  --b2:#1C1B19;
+}
+body{background:var(--paper);color:var(--ink)}
+.hero h1,.tag h2,.sec-h h2,.pd h1{font-family:Georgia,"Times New Roman","Pretendard Variable",serif;font-weight:500;letter-spacing:-.02em}
+.bt-y,.lab-y{color:#fff}
+.st-n{color:#F7F5F2}
+.yclub b{color:#2A2826!important}
+.yclub small{color:#6E6862!important}
+.yclub svg path{fill:#2A2826!important}
+.fx-sns{display:flex;flex-wrap:wrap;gap:12px 16px;margin:16px 0;font-size:14px}
+.fx-sns a{text-decoration:underline;text-underline-offset:3px}
+.fx-act{background:#2A2826;color:#F7F5F2}
+.fx-act-in{max-width:1240px;margin:0 auto;padding:28px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fx-act p{margin:0;font-family:Georgia,serif;font-size:clamp(22px,2.4vw,30px);font-weight:500}
+.fx-act div{display:flex;flex-wrap:wrap;gap:8px}
+.fx-act a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;text-decoration:none}
+.fx-act a:hover{background:#fff;color:#2A2826}
