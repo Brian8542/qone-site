@@ -129,5 +129,14 @@ Allow: /
 Disallow: /assets/ad/docs/
 
 # AI summary files: /llms.txt and /llms-full.txt
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /assets/ad/docs/
+
+User-agent: Diffbot
+Allow: /
+Disallow: /assets/ad/docs/
+
 Sitemap: https://www.qone.kr/sitemap.xml
 Sitemap: https://www.qone.kr/sitemap-index.xml
