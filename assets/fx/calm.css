@@ -155,3 +155,15 @@ html[lang] body.inner :is(h1,h2,h3,.sec-title){font-family:var(--fx-serif);font-
 @media (prefers-reduced-motion:reduce){
   .mb-slide{transition:none}
 }
+
+/* a11y (2026-12-24): no smooth scrolling for users who ask for reduced motion */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+}
+
+/* a11y (2026-12-24): the drawer bar stays dark, so its logo keeps the white treatment mb.css gave it (the dark-grey wordmark was unreadable on #2A2826) */
+.mb-dr-top .mb-logo img{filter:brightness(0) invert(1)!important}
+
+/* a11y (2026-12-24): search field focus ring was #7FB2F0 on white (2.2:1); use the ink colour (13.5:1) and follow the pill shape */
+.mb-search input{border-radius:999px}
+.mb-search input:focus{box-shadow:0 0 0 2px var(--fx-ink)}
