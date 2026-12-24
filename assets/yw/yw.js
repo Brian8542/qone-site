@@ -37,7 +37,7 @@
     var dr = $('#list'); if (dr) {
       dr.classList.toggle('empty', !list.length);
       $('.dr-ul', dr).innerHTML = list.map(function (x) {
-        return '<li><img src="/assets/yw/img/t/' + esc(x.ph) + '.jpg?v=hd1" alt="" width="56" height="56" loading="lazy"><span><b>' + esc(x.n) + '</b><small>' + esc(x.id) + (x.s ? ' / ' + esc(x.s) : '') + '</small></span><button type="button" data-rm="' + esc(x.id) + '">' + esc(T.remove) + '</button></li>';
+        return '<li><img src="/assets/yw/img/t/' + esc(x.ph) + '.jpg?v=hd2" alt="" width="56" height="56" loading="lazy"><span><b>' + esc(x.n) + '</b><small>' + esc(x.id) + (x.s ? ' / ' + esc(x.s) : '') + '</small></span><button type="button" data-rm="' + esc(x.id) + '">' + esc(T.remove) + '</button></li>';
       }).join('');
       var sl = $('[data-send-list]', dr); if (sl) sl.href = sendHref();
     }
@@ -78,7 +78,7 @@
   function openModal(li) {
     if (!md || !li) return; cur = li; var D = li.dataset;
     var src = $('source', md), img = $('img', md);
-    var dir = D.l ? 'l' : 't'; img.src = '/assets/yw/img/' + dir + '/' + D.ph + '.jpg?v=hd1'; src.srcset = '/assets/yw/img/' + dir + '/' + D.ph + '.avif?v=hd1'; img.alt = D.n;
+    var dir = D.l ? 'l' : 't'; img.src = '/assets/yw/img/' + dir + '/' + D.ph + '.jpg?v=hd2'; src.srcset = '/assets/yw/img/' + dir + '/' + D.ph + '.avif?v=hd2'; img.alt = D.n;
     var w = +D.w, h = +D.h, k = 440 / Math.max(w, h); img.width = Math.round(w * k); img.height = Math.round(h * k);
     $('.md-ref', md).textContent = D.id + (D.r ? '  /  ' + D.r : '');
     $('#md-n').textContent = D.n;
