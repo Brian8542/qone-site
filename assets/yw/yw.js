@@ -153,7 +153,7 @@
       $$('[required]', f).forEach(function (el) {
         var ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '';
         if (ok && el.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
-        el.classList.toggle('bad', !ok); if (!ok && !bad) bad = el;
+        el.classList.toggle('bad', !ok); if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true'); if (!ok && !bad) bad = el;
       });
       if (bad) { ev.preventDefault(); msg.textContent = bad.type === 'email' && bad.value ? T.err_em : T.err_req; bad.focus(); return; }
       if (total() > 10485760) { ev.preventDefault(); msg.textContent = T.err_size; return; }

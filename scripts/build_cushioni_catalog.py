@@ -190,7 +190,7 @@ UI = {
         "end_h": "공장에 견적을 요청하세요.",
         "end_p": "원하는 제품과 수량, 시장을 알려 주세요. 영업일 기준 하루 안에 이메일로 답합니다.",
         "mail": "chl@qone.kr", "req": "견적 요청",
-        "foot": "주식회사 큐원, 경기도 여주시 연라동로 166. 쿠셔니 벽패널, 벽지, 매트는 여주 공장에서 생산합니다.",
+        "foot": "주식회사 큐원, 경기도 여주시 연하동로 166. 쿠셔니 벽패널, 벽지, 매트는 여주 공장에서 생산합니다.",
         "disc": "제품 사진은 공개 스토어 사진입니다. 도매 조건은 이메일로 확인합니다.",
         "crumb_home": "쿠셔니", "close": "닫기", "prev": "이전 제품", "next": "다음 제품",
         "cat": "카테고리", "size": "규격", "color": "색상 / 옵션", "mat": "소재", "pack": "구성", "origin": "생산",
@@ -592,6 +592,8 @@ def pack_of(name):
         bits.append(f"{m.group(1)}+{m.group(2)}")
     for m in re.finditer(r"(\d+)\s*(장세트|매입|장|매|개입|개)", name):
         label = {"장세트": "sheets / set", "매입": "pieces", "장": "sheets", "매": "pieces", "개입": "pieces", "개": "pieces"}[m.group(2)]
+        if m.group(1) == "1":
+            label = label.replace("sheets", "sheet").replace("pieces", "piece")
         bits.append(f"{m.group(1)} {label}")
     if "2개" in name and "2단" in name:
         bits.append("2 mats")
@@ -1028,8 +1030,8 @@ def desc_of(p, lang):
     if p["pack"] and lang == "en":
         bits.append(p["pack"])
     spec = ", ".join(bits)
-    if lang == "ko" and p["blurb_ko"]:
-        text = p["blurb_ko"]
+    if lang == "ko" and p["blurb_ko"] and len(re.sub(r"[\W_]|하위영역", "", p["blurb_ko"])) >= 8:  # skip scrape residue such as "["
+        text = p["blurb_ko"].rstrip("[ ")  # drop a trailing stray "[" left by the store markup
         if spec:
             text = text + " 규격: " + spec + "."
         return text
@@ -1078,6 +1080,92 @@ PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/>
 MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>'
 
 
+# --- site audit 2026-12-24: shared strings localised on ko/ja/es pages, title and meta helpers
+SKIP_TXT = {"ko": "본문으로 건너뛰기", "ja": "本文へスキップ", "es": "Saltar al contenido"}
+ARIA_L10N = {
+    "ko": {"Menu": "메뉴", "Breadcrumb": "현재 위치", "Category": "카테고리", "Language": "언어"},
+    "ja": {"Menu": "メニュー", "Breadcrumb": "パンくずリスト", "Category": "カテゴリ", "Language": "言語"},
+    "es": {"Menu": "Menú", "Breadcrumb": "Ruta de navegación", "Category": "Categoría", "Language": "Idioma"},
+}
+THICK_RE = re.compile(r"(\d+(?:\.\d+)?) (mm|cm) thick")
+THICK_L10N = {"ko": r"두께 \1 \2", "ja": r"厚さ\1 \2", "es": r"\1 \2 de grosor"}
+SPEC_L10N = {
+    "PE foam, self-adhesive backing": {"ko": "PE 폼, 점착 뒷면", "ja": "PEフォーム、粘着裏面", "es": "Espuma PE, dorso autoadhesivo"},
+    "PE foam sheet, printed face, adhesive and release film": {"ko": "PE 폼 시트, 인쇄면, 점착층 및 이형필름", "ja": "PEフォームシート、印刷面、粘着層と剥離フィルム", "es": "Lámina de espuma PE, cara impresa, adhesivo y película protectora"},
+    "PE foam": {"ko": "PE 폼", "ja": "PEフォーム", "es": "Espuma PE"},
+    "Closed-cell PE foam": {"ko": "독립기포 PE 폼", "ja": "独立気泡PEフォーム", "es": "Espuma PE de celda cerrada"},
+    "QONE Yeoju factory, Korea": {"ko": "큐원 여주 공장 (대한민국)", "ja": "QONE驪州工場(韓国)", "es": "Fábrica de QONE en Yeoju, Corea"},
+}
+FOOT_L10N = {
+    "ko": [
+        ('<a href="/">QONE</a><a href="/inquiry/">Inquiry</a><a href="/privacy/">Privacy</a>', '<a href="/ko/">QONE</a><a href="/ko/inquiry/">문의하기</a><a href="/ko/privacy/">개인정보처리방침</a>'),
+        ('<p class="hint"><a href="/inquiry/">Inquiry form</a></p>', '<p class="hint"><a href="/ko/inquiry/">문의 양식</a></p>'),
+    ],
+    "ja": [
+        ('<a href="/">QONE</a><a href="/inquiry/">Inquiry</a><a href="/privacy/">Privacy</a>', '<a href="/ja/">QONE</a><a href="/ja/inquiry/">お問い合わせ</a><a href="/ja/privacy/">プライバシーポリシー</a>'),
+        ('<p class="hint"><a href="/inquiry/">Inquiry form</a></p>', '<p class="hint"><a href="/ja/inquiry/">お問い合わせフォーム</a></p>'),
+    ],
+    "es": [
+        ('<a href="/inquiry/">Inquiry</a><a href="/privacy/">Privacy</a>', '<a href="/inquiry/" hreflang="en">Consulta</a><a href="/privacy/" hreflang="en">Privacidad</a>'),
+        ('<p class="hint"><a href="/inquiry/">Inquiry form</a></p>', '<p class="hint"><a href="/inquiry/" hreflang="en">Formulario de consulta</a></p>'),
+    ],
+}
+
+
+PACK_L10N = {
+    "ko": [(r"(\d+) sheets? / set", r"\1장 세트"), (r"(\d+) sheets?\b", r"\1장"), (r"(\d+) pieces?\b", r"\1개"), (r"(\d+) mats\b", r"매트 \1개")],
+    "ja": [(r"(\d+) sheets? / set", r"\1枚セット"), (r"(\d+) sheets?\b", r"\1枚"), (r"(\d+) pieces?\b", r"\1個"), (r"(\d+) mats\b", r"マット\1枚")],
+    "es": [(r"(\d+) sheets? / set", r"juego de \1 láminas"), (r"(?<![\d.])1 sheets?\b", "1 lámina"), (r"(\d+) sheets\b", r"\1 láminas"), (r"(?<![\d.])1 pieces?\b", "1 pieza"), (r"(\d+) pieces\b", r"\1 piezas"), (r"(\d+) mats\b", r"\1 esterillas")],
+}
+
+
+def loc_size(lang, s):
+    """'1 cm thick' in the shared size string, in the page language."""
+    if lang not in THICK_L10N:
+        return s
+    s = THICK_RE.sub(THICK_L10N[lang], s)
+    for pat, to in PACK_L10N[lang]:
+        s = re.sub(pat, to, s)
+    return s
+
+
+def localize(lang, doc):
+    """English strings the templates share, rewritten for ko/ja/es pages. Pure and idempotent."""
+    if lang not in SKIP_TXT:
+        return doc
+    doc = doc.replace('<a class="skip" href="#main">Skip to content</a>', f'<a class="skip" href="#main">{SKIP_TXT[lang]}</a>')
+    for en, loc in ARIA_L10N[lang].items():
+        doc = doc.replace(f'aria-label="{en}"', f'aria-label="{loc}"')
+    doc = loc_size(lang, doc)
+    for en, loc in SPEC_L10N.items():
+        doc = doc.replace(f">{en}<", f">{loc[lang]}<").replace(f'"{en}"', f'"{loc[lang]}"')
+    for old, new in FOOT_L10N[lang]:
+        doc = doc.replace(old, new)
+    return doc
+
+
+def product_title(name):
+    """Product name with the full brand suffix (kept as on the live site)."""
+    return f"{name} | CUSHIONI | QONE"
+
+
+def meta_desc(name, text, lang):
+    """Unique meta description: product name plus whole sentences of the page copy (never cut mid-sentence)."""
+    parts = [x.strip() for x in re.split(r"(?<=[.!?])\s+|(?<=。)", text) if x and x.strip()]
+    sep = "。" if lang == "ja" else ". "
+    out = name + sep + (parts[0] if parts else "")
+    for nxt in parts[1:]:
+        cand = out + ("" if lang == "ja" else " ") + nxt
+        if len(cand) > 160:
+            break
+        out = cand
+    return out.strip()
+
+
+def cat_desc(label, lead, lang):
+    return label + ("：" if lang == "ja" else " — ") + lead
+
+
 def head(title, desc, canon, path_fn, image):
     langs = hreflang(path_fn)
     ogloc = "".join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in LANGS if LOCALE[l] != LOCALE["en"] or True)
@@ -1098,7 +1186,7 @@ def head(title, desc, canon, path_fn, image):
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <link rel="stylesheet" href="/assets/yw/yw.css?v=cs1">
-<link rel="stylesheet" href="/assets/cs/cs.css?v=cs2">
+<link rel="stylesheet" href="/assets/cs/cs.css?v=cs3">
 {GTAG}
 """
 
@@ -1282,13 +1370,14 @@ def write(path, text):
     path.write_text(text, encoding="utf-8")
 
 
-def page_shell(lang, title, desc, leaf, current, body, products, ld=""):
+def page_shell(lang, title, desc, leaf, current, body, products, ld="", image=None):
     b = base_of(lang)
     canon = absu(b + leaf)
-    img = absu("/assets/cs/img/l/c-0001.webp")
+    img = absu(image or "/assets/cs/img/l/c-0001.webp")
     h = head(title, desc, canon, lambda l: base_of(l) + leaf, img)
     hdr = with_current_lang(header(lang, current), lang, leaf)
     html_doc = h + ld + "</head>\n<body>\n" + hdr + body + footer(lang, products) + drawer(lang) + yw_boot(lang, products) + "\n</body></html>\n"
+    html_doc = localize(lang, html_doc)
     rel = (b + leaf).lstrip("/")
     write(ROOT / rel / "index.html", html_doc)
 
@@ -1303,7 +1392,7 @@ def build_catalog(products, lang, only=None):
         h1 = label
         lead = u["lead"]
         leaf = f"c/{slug}/"
-        title = f"{label} | CUSHIONI | QONE"
+        title = f"{label} | {u['h1']} | QONE"
         crumb = f'<nav class="cr" aria-label="Breadcrumb"><ol><li><a href="{base_of(lang)}">{esc(u["crumb_home"])}</a></li><li><a href="{base_of(lang)}catalog/">{esc(u["nav_cat"])}</a></li><li aria-current="page">{esc(label)}</li></ol></nav>'
         chips = ""
         current = "cat"
@@ -1323,7 +1412,7 @@ def build_catalog(products, lang, only=None):
     cards = "".join(card(p, lang, eager=(i < 4 and not only)) for i, p in enumerate(shown))
     n = len(shown)
     total = len(products) if only is None else n
-    desc = lead[:155]
+    desc = cat_desc(label, lead, lang) if only else lead
     itemlist = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -1372,7 +1461,7 @@ def build_product(p, lang, products):
     b = base_of(lang)
     leaf = f"p/{p['ph']}/"
     url = absu(b + leaf)
-    desc = desc_of(p, lang)[:160]
+    desc = meta_desc(loc_size(lang, name), loc_size(lang, desc_of(p, lang)), lang)
     rows = [
         (u["cat"], next(lab[lang] for s, lab in CATS if s == p["cat"])),
         (u["size"], p["size"] or "—"),
@@ -1387,7 +1476,7 @@ def build_product(p, lang, products):
     body = f"""<main id="main">
 <section class="ph peg"><div class="wrap">{crumb}</div></section>
 <div class="wrap pd">
-  <div class="pd-ph{' is-chip' if p.get('chip') else ''}"><picture><source type="image/webp" srcset="/assets/cs/img/l/{p['ph']}.webp"><img src="/assets/cs/img/l/{p['ph']}.jpg" alt="{esc(alt)}" width="{p.get('w',800)}" height="{p.get('h',800)}"></picture></div>
+  <div class="pd-ph{' is-chip' if p.get('chip') else ''}"><picture><source type="image/webp" srcset="/assets/cs/img/l/{p['ph']}.webp"><img src="/assets/cs/img/l/{p['ph']}.jpg" alt="{esc(alt)}" width="{p.get('w',800)}" height="{p.get('h',800)}" fetchpriority="high"></picture></div>
   <div>
     <p class="kick">{esc(p['cid'])}</p>
     <h1>{esc(name)}</h1>
@@ -1400,7 +1489,7 @@ def build_product(p, lang, products):
 </div>
 </main>"""
     ld = '<script type="application/ld+json">' + product_ld(p, lang, url) + "</script>"
-    page_shell(lang, f"{name} | CUSHIONI | QONE", desc, leaf, "cat", body, [p], ld)
+    page_shell(lang, product_title(loc_size(lang, name)), desc, leaf, "cat", body, [p], ld, image=f"/assets/cs/img/l/{p['ph']}.webp")
 
 
 def build_landing(products, lang):

@@ -2,7 +2,7 @@
 .md-d{margin:14px 0 0;color:var(--ink2);font-size:15.5px}
 .md-more{margin-top:12px}
 .pc-ko{display:block;color:var(--ink3);font-size:12.5px;line-height:1.35;margin-top:2px}
-.pd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start;padding:28px 0 64px}
+.pd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start;padding-top:28px;padding-bottom:64px}
 .pd-ph{background:var(--peg);border-radius:18px;padding:18px}
 .pd-ph img{width:100%;height:auto;margin:0 auto;background:#fff;border-radius:12px;object-fit:contain}
 .pd-ph.is-chip{display:flex;align-items:center;justify-content:center;min-height:320px;background:#f3f1ec}
@@ -19,3 +19,5 @@
 .pd dd{margin:0}
 .note{margin-top:18px;color:var(--ink3);font-size:14.5px}
 @media(max-width:800px){.pd{grid-template-columns:1fr;gap:18px;padding-top:12px}}
+.yf .fx-sns a{min-width:24px;min-height:24px;line-height:24px;text-align:center}
+.ywf .agree input[type=checkbox]{width:24px;height:24px;flex:none}

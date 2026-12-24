@@ -18,3 +18,11 @@
   Cache-Control: public, max-age=2592000
 /assets/ad/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/assets/mb/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/assets/fx/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/assets/cs/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/assets/yw/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
