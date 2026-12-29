@@ -429,3 +429,30 @@ html[data-lang=ja] .rq-a h2,html[data-lang=ko] .rq-a h2{font-size:26px}
   .wc,.tag-hero,.lbtn.bump,.dr-p{animation:none!important}
   *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* 2026-12-24 accessibility (WCAG 1.4.3 / 2.4.7 / 2.5.8). /assets/fx/catalog.css re-points --y and --b to the ink colour,
+   which left ink-coloured text on ink-coloured surfaces. Colour-only, additive overrides; layout untouched. */
+.skip{background:var(--ink);color:#fff}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed=true] span{color:#E4DED6}
+.tag-end{background:var(--ink);color:#fff}
+.tag-end::before{background:var(--peg)}
+.tag-end p{color:#E4DED6}
+.tag-end .bt-l{color:#fff;border-color:#fff}
+.tag-end .bt-l::before{box-shadow:inset 0 0 0 2px #fff}
+.who-l li:nth-child(3n+1){background:var(--ink);color:#fff}
+.who-l li:nth-child(5),.lab-p,.lbtn.has .lcount,.md-add[aria-pressed=true]{background:#756C63}
+.rq{color:#756C63}
+.facts dt,.brand.inv .bq,.rq-a li::before{color:#fff}
+.rq-list span{background:var(--ink);color:#fff}
+.rq-list button{background:rgba(255,255,255,.24);color:#fff}
+.faq summary::after{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 7v10M7 12h10'/%3E%3C/svg%3E")}
+.sns6 a:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.yf-mail:hover{border-color:#fff}
+.yf-mail.dark:hover{border-color:var(--ink)}
+.fac :focus-visible,.room :focus-visible,.yf :focus-visible,.tag-end :focus-visible{outline-color:#fff}
+.copy{color:#B4B0AA}
+.yf-cats a,.yf-links a{padding:3px 0}
+.cr a{display:inline-block;padding:5px 0;margin:-5px 0}
+.yf .fx-sns a{display:inline-block;min-width:24px;min-height:24px;padding:1px 0;text-align:center}
+.yn a{min-width:24px;text-align:center}

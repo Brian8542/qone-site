@@ -6,7 +6,7 @@
 
   function setBg(el){
     var u = el.getAttribute('data-bg'); if(!u) return;
-    var b = u.replace(/\.(jpe?g|png)$/i,'');
+    var b = u.replace(/\.(jpe?g|png|webp)$/i,'');
     el.style.backgroundImage = 'image-set(url("'+b+'.avif") type("image/avif"), url("'+u+'") type("image/jpeg"))';
     if(!el.style.backgroundImage) el.style.backgroundImage = 'url("'+u+'")';
     el.removeAttribute('data-bg');

@@ -27,6 +27,14 @@
     });
   });
   qa('.menu a').forEach(function (a) { a.addEventListener('click', function () { menu.classList.remove('open'); d.body.style.overflow = ''; }); });
+  /* a11y (2026-12-24): keep aria-expanded in sync when the drawer closes by link click; Escape closes the drawer and returns focus */
+  function menuSync() { qa('[data-menu]').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); }); }
+  qa('.menu a').forEach(function (a) { a.addEventListener('click', menuSync); });
+  d.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !menu || !menu.classList.contains('open')) return;
+    menu.classList.remove('open'); d.body.style.overflow = ''; menuSync();
+    var mb = q('[data-menu][aria-controls]'); if (mb) mb.focus();
+  });
 
   /* ---------- entrances (only for elements below the first screen) ---------- */
   var vh = innerHeight;
