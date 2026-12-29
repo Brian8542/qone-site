@@ -167,3 +167,7 @@ html[lang] body.inner :is(h1,h2,h3,.sec-title){font-family:var(--fx-serif);font-
 /* a11y (2026-12-24): search field focus ring was #7FB2F0 on white (2.2:1); use the ink colour (13.5:1) and follow the pill shape */
 .mb-search input{border-radius:999px}
 .mb-search input:focus{box-shadow:0 0 0 2px var(--fx-ink)}
+
+/* a11y (2026-12-29): footer and breadcrumb links get a tap height of at least 24px; text size is unchanged */
+.mb-fbot a{display:inline-block;padding:5px 0}
+:is(.breadcrumb,.bc,.cr) a,figcaption a,.ja-relbox a{display:inline-block;min-height:24px;line-height:24px}
