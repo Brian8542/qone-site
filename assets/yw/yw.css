@@ -456,3 +456,18 @@ html[data-lang=ja] .rq-a h2,html[data-lang=ko] .rq-a h2{font-size:26px}
 .cr a{display:inline-block;padding:5px 0;margin:-5px 0}
 .yf .fx-sns a{display:inline-block;min-width:24px;min-height:24px;padding:1px 0;text-align:center}
 .yn a{min-width:24px;text-align:center}
+
+/* r15 local fix: mobile nav and category chips wrap so every item is visible */
+@media (max-width: 860px){
+  .mnav{flex-wrap:wrap;height:auto;overflow:visible;row-gap:6px;padding-bottom:10px}
+}
+@media (max-width: 640px){
+  .chips,.fb.stuck .chips{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+}
+.fb.stuck .chips{flex-wrap:wrap;overflow:visible}
+
+/* r17 local fix: keep all mobile categories visible without covering products while scrolling */
+@media (max-width: 860px){
+  .fb{position:static;top:auto}
+}
+html[lang="ja"] .pc-n{word-break:auto-phrase;overflow-wrap:anywhere}
